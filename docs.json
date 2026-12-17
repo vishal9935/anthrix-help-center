@@ -62,10 +62,7 @@
     ]
   },
   "seo": {
-    "indexing": "all",
-    "metatags": {
-      "canonical": "https://help.anthrixai.com"
-    }
+    "indexing": "all"
   },
   "search": {
     "prompt": "Search guides for agents, campaigns, sessions, and webhooks"
