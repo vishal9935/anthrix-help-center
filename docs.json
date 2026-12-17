@@ -9,8 +9,8 @@
     "dark": "#3D32B8"
   },
   "logo": {
-    "light": "/logo/anthrix-light.svg",
-    "dark": "/logo/anthrix-dark.svg",
+    "light": "/logo/anthrix-mark.png",
+    "dark": "/logo/anthrix-mark-inverse.png",
     "href": "https://anthrixai.com"
   },
   "favicon": "/favicon.png",
