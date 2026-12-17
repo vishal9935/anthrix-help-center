@@ -1,0 +1,60 @@
+---
+title: "Configure Data Capture fields"
+description: "Define the facts and written outputs Anthrix produces after a conversation ends."
+---
+
+Data Capture is the information Anthrix produces after the conversation ends. It does not fill these fields during the call. Open the agent and go to step 06, **Data capture**.
+
+The page says: “Define the information or content Anthrix should produce after the conversation ends. You can extract specific facts or generate outputs such as session summaries, inspection reports and business outcomes.”
+
+You need an agent. Publish after you change fields if a campaign or website should use them. A test uses the draft.
+
+## Add a field
+
+Select **Add field**. For each field set:
+
+1. **Key**, required. Use a lowercase snake_case key that starts with a letter. The field accepts up to 41 characters. Keys on the same agent must be unique.
+2. **Label**, required, up to 80 characters. This is the name shown on the session and used as the CSV column heading.
+3. **Description**, required, up to 2000 characters. Say exactly what to extract or write. The hint says: “For a summary or report, choose long text and describe that output here.”
+4. **Type**:
+   - **Text**, up to 2000 characters in the result
+   - **Long text**, up to 10000 characters. This is how a summary, inspection report, or other written output is requested.
+   - **Number**
+   - **Boolean**
+   - **Choice**
+
+There is no default value on a capture field. If the conversation does not support a value, the field is not filled. The session shows **Not captured** for a missing value.
+
+## Choice fields
+
+When Type is **Choice**, add at least the allowed values.
+
+1. Select **Add choice**. You can add up to 12.
+2. **Value** uses lowercase letters and underscores, such as `screening_completed`. Up to 80 characters.
+3. **Description** explains that choice, up to 200 characters.
+4. **Remove choice** deletes one value.
+
+## Remove a field
+
+**Remove field** deletes that field from the draft. Sessions that already finished keep the result they stored. Later sessions use the fields on the version that ran.
+
+## What happens after the call
+
+When the conversation ends, Anthrix stores the transcript and marks the session finished. If the agent has at least one field and the conversation had at least one turn, Data Capture runs once over the finished conversation. It does not run a separate summary after that.
+
+If there are no fields, the result is **Skipped** with the reason “No data capture fields are configured.” If the session ended before a conversation started, it is **Skipped** with “The session ended before a conversation started.”
+
+A field can be **Produced**, **Not found**, **Ambiguous**, or **Invalid**. Invalid includes a value that is longer than the type allows. The value is not silently shortened.
+
+The whole result can be **Completed**, **Failed**, **Timed out**, **Skipped**, **Pending**, or **Not started**. See [Understand sessions and session statuses](/sessions/statuses).
+
+## Expected result
+
+After you save, the next finished test that has a real conversation shows these fields under **Data capture** on the session. A campaign or website uses the fields on the pinned version.
+
+## Related
+
+- [Generate session summaries and reports](/agents/session-summaries)
+- [Review a session transcript and captured results](/sessions/review)
+- [Export sessions as CSV](/sessions/export-csv)
+- [Configure post-session Data Delivery](/integrations/data-delivery)

@@ -1,0 +1,64 @@
+---
+title: "Review a session transcript and captured results"
+description: "Open one Anthrix session to read the transcript, chat, tool events, and Data Capture fields."
+---
+
+Open **Sessions** and select a row. The review page is titled with the participant name, then the agent and the source. **← Sessions** returns to the list. **Open agent** opens the agent that ran.
+
+This guide is for someone checking what was said and what was captured. It does not change the agent.
+
+## The summary row
+
+Under the title you will see:
+
+- When the session started, in the workspace timezone
+- Duration, measured from participant join, or “No call duration”
+- The session id
+- The call status: **Active**, **Connected**, or **Failed**
+- **Ended by**, then Agent, Participant, Timed out, Error, or Not started
+- The recording state
+
+**How it ended** repeats who ended the call and a short sentence. Four metrics follow: **Duration**, **Ended by**, **Data capture**, and **Recording**.
+
+## Transcript and events
+
+The panel is **Transcript and events**. Search the transcript, then filter with:
+
+- **All**
+- **Conversation**
+- **Tool events**
+- **In meet chat**
+
+Spoken turns are labelled with the agent name or **Participant**. Tool activity is tagged **Tool**. A knowledge lookup is tagged **Knowledge**. A failed tool is marked failed.
+
+**In meet chat** lists messages typed during the call. Chat is present only when the agent had **Chat during the meet** enabled. If the transcript cannot be read, the page says **Transcript unavailable**.
+
+Tool requests and responses are shown for review. Values that look like authorization headers, API keys, secrets, tokens, passwords, or cookies are redacted before they are stored in the public session document. Do not treat the transcript as a place to recover a secret.
+
+## Data Capture
+
+The **Data capture** panel lists each field by its label. Under the label you see the type and the field status, then the value.
+
+- A produced value is shown as text, including a long summary.
+- **Not captured** means the field was not found, was ambiguous, was invalid, or had no value.
+- **Pending** shows “Processing is still running.”
+- **Failed** shows “Data capture did not succeed.”
+- **Timed out** shows “Data capture timed out before it finished.”
+- **Skipped** shows the stored reason.
+
+Capture does not update while you are still in the call. Refresh the session after it ends if you opened it during **Pending**.
+
+## Evidence
+
+When camera or screen instructions told the agent to keep a frame, the frame can be opened from the session. **Close** leaves the preview. Frames are not kept for every look.
+
+## Expected result
+
+You can read who spoke, which tools ran, and which capture fields were produced, without exporting the whole workspace. The CSV download is a separate action from **Export sessions** on the list.
+
+## Related
+
+- [Understand sessions and session statuses](/sessions/statuses)
+- [Configure Data Capture fields](/agents/data-capture)
+- [Export sessions as CSV](/sessions/export-csv)
+- [Configure HTTP tools](/agents/http-tools)

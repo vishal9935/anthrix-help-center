@@ -1,0 +1,53 @@
+---
+title: "Configure camera and screen perception"
+description: "Turn on camera or screen inspection for an Anthrix agent, and what the participant sees."
+---
+
+Camera perception lets the agent look at the participant’s camera. Screen perception lets it look at a screen the participant shares. Both are off on a new agent until you turn them on. Open step 05, **Capabilities**, under **Visual perception**.
+
+The plan must include the option. Launch includes camera perception and does not include screen perception. Explore, Growth, and Scale include both. A locked option shows an upgrade hint: “Upgrade to Launch to unlock Camera perception” or “Upgrade to Growth to unlock Screen perception”.
+
+## Turn on the camera
+
+1. Select **See the participant camera**.
+2. **Require a working camera to join** turns on with it. When that box is on, participants cannot start the call if their camera cannot be opened. Turn it off to allow microphone-only joins.
+3. Write **Camera objectives**. The hint is: “What to look for, and when to inspect the camera. The agent saves a frame only when these instructions say to keep one. Otherwise it looks and does not save.” Up to 2000 characters.
+
+## Turn on screen sharing
+
+1. Select **See a shared screen**.
+2. Write **Screen objectives**. The hint is: “When to ask for screen sharing and what to inspect. The agent saves a frame only when these instructions say to keep one. Otherwise it looks and does not save.” Up to 2000 characters.
+
+Screen sharing stays optional until the agent asks. The participant can decline.
+
+## When the view is unclear
+
+If either camera or screen is on, **When the view is unclear or declined** says what the agent should do if the camera is blurry, the screen is unreadable, or screen sharing is declined. Up to 1000 characters. The starting text tells the agent to say the view is unclear, ask the participant to adjust, and continue without claiming the visual check succeeded.
+
+## What the participant sees
+
+On a normal meeting, **Cam** is shown only when camera perception is on for that agent. **Share** is shown only when screen perception is on. The microphone, sound, and leave controls stay available. The agent does not request or publish the camera when camera perception is off.
+
+Gemini Live Avatar does not run these inspections. The Capabilities page says the Modular stack runs inspections and Gemini Live Avatar does not yet. If the agent is on Gemini Live Avatar, turning the boxes on does not give that call camera or screen tools.
+
+Saved frames appear with the session evidence when the instructions told the agent to keep a frame. They are not saved for every look.
+
+## In-call chat, on the same step
+
+**In-call chat** is separate from the camera. It is off until you select **Chat during the meet**.
+
+The page describes it as a side channel for a link, a key, or text to copy. Voice stays the way the digital human talks. It does not watch chat. It looks only when the person asks, or after it asked for something and the person says they shared it.
+
+When chat is on, **Chat objectives** says when to use chat. This cannot make the digital human watch chat or poll it. Up to 2000 characters.
+
+Gemini Live Avatar does not get chat tools, and that call has no Chat button.
+
+## Expected result
+
+After you save, a test of this draft can use the perception you enabled, on a stack that supports it. Publish and pin again before a campaign or website deployment picks up the change. A pinned deployment does not follow later draft edits.
+
+## Related
+
+- [Test and publish an agent](/agents/test-and-publish)
+- [Understand the participant experience](/launch/website-embed)
+- [Camera or screen sharing does not work](/troubleshooting/common-problems)

@@ -1,0 +1,67 @@
+---
+title: "Configure HTTP tools"
+description: "Let an Anthrix agent call an HTTPS endpoint during a live conversation."
+---
+
+An HTTP tool is a request the agent can make during a live conversation. You describe the tool, and the agent calls your HTTPS URL with the parameters you allow. Open the agent, go to step 05, **Capabilities**, and use **Add tool**.
+
+You need an agent draft and an HTTPS endpoint you control. A test call uses the URL saved on the tool. Save the draft before you rely on a test.
+
+## Add a tool
+
+You can add up to 8 tools. **Add tool** is disabled at 8.
+
+Each tool needs a name, a description, and an HTTPS URL. If one of those is missing, the agent cannot be saved with that tool. The message is “Each tool needs a name, a description, and an HTTPS URL.”
+
+1. **Name**, required, up to 41 characters.
+2. **Description**, required, up to 400 characters. This is the tool text the model sees. Say when to call it and what it returns.
+3. **Method**: GET, POST, PUT, PATCH, or DELETE.
+4. **HTTPS URL**, required. The address must be HTTPS.
+5. **Timeout seconds**, from 1 to 15.
+6. **Result**:
+   - **Keep going** means the agent should say the next line in the same turn.
+   - **Use the result** pauses the agent for a second reply. The page warns: “Using the result pauses the agent for a second reply.”
+7. **Ask first** makes the agent ask the participant before a call that should be confirmed. Pair this with the Behaviour rule “Ask before a tool that changes something” when the tool writes data.
+8. **Changes stored information** marks a tool that changes data in your system.
+
+## Parameters, headers, and secrets
+
+Select **Add parameter** for each value the request can carry.
+
+- **Parameter name**
+- **Location**: query or body
+- **Parameter type**: string, number, or boolean
+- **Parameter description**
+- **Required parameter**
+- **Fixed value**. The hint says “The model does not see this value.” Use this for a constant the agent must not choose.
+
+**Add header** stores a normal header name and value on the tool.
+
+**Add secret header** stores a header whose value is write-only. The hint is “The value is write-only.” After it is saved, “Leave the value empty to keep the saved secret.” Secret values are not shown again and are not part of the published copy you read back in the form.
+
+Remove a parameter, header, secret header, or the whole tool with **Remove parameter**, **Remove header**, **Remove secret header**, or **Remove tool**.
+
+## What happens in a conversation
+
+The page states: “A test call hits the real URL saved on each tool.” A campaign or website uses the tools on the pinned published version, not later draft edits, until you publish and pin again.
+
+Tool calls are recorded on the session as tool events. On the session review they appear under **Tool events**. The export can include them when you select **Tool activity**.
+
+Do not put a signing secret or a private embed credential in a tool description. Participants and transcripts can surface what the model is told.
+
+## Expected result
+
+After you save, the tool is part of the draft. **Test draft** can call it. After you publish, a newly pinned campaign or an updated website deployment can call that version of the tool.
+
+## Limitations
+
+- Only HTTPS URLs are accepted.
+- The timeout cannot be longer than 15 seconds.
+- More than 8 tools cannot be added.
+- A tool that is only on the draft is not used by a campaign or embed that is still pinned to an older version.
+
+## Related
+
+- [Configure agent identity and instructions](/agents/identity-and-instructions)
+- [Review a session transcript and captured results](/sessions/review)
+- [HTTP tool execution fails](/troubleshooting/common-problems)

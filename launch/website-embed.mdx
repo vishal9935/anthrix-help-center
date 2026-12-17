@@ -1,0 +1,78 @@
+---
+title: "Deploy an agent on a website using Embed"
+description: "Publish an Anthrix agent, allow the page origin, and start the hosted meeting with the public key."
+---
+
+**Embed on website** places a published agent on a page you control. Anthrix hosts the meeting. Your page decides when a session starts and which context values to send. You do not integrate LiveKit yourself.
+
+You need a published agent. The embed page says **Publish the agent before embedding** until a version exists. An Owner or Admin manages the deployment.
+
+## Create the deployment
+
+1. Open the agent and select **Embed on website**.
+2. Add the exact origin of the page that will launch the agent, such as `https://careers.example.com`. Include the port when it is not 80 or 443.
+3. Select **Create deployment**. The button stays disabled until at least one origin is filled in.
+4. Copy the public key. It starts with `pk_live_`.
+
+Wildcards and paths are rejected. `https://careers.example.com` does not allow a subdomain, a different port, or a path. The page must be HTTPS. `http` is accepted only for `localhost`, `127.0.0.1`, and `[::1]`.
+
+**Pinned published version** chooses which version this deployment runs. Drafts are never used. Publishing a newer version does not change this deployment until you pin that version. The page confirms with “Pinned version updated.”
+
+Knowledge sources that were linked when you pinned, or when you updated the pinned version, are the ones this deployment uses.
+
+## Add the script
+
+Load one script from Anthrix. Do not bundle a second copy of the meeting client.
+
+```html
+<script src="https://anthrixai.com/embed/v1.js"></script>
+```
+
+Initialise after the script has run:
+
+```html
+const agent = VideoAgent.init({
+  publicKey: "pk_live_..."
+});
+
+await agent.start({
+  context: {
+    "candidate.first_name": "Alex",
+    "candidate.email": "alex@example.com"
+  },
+  externalReference: "application-10234"
+});
+```
+
+`start` requests a launch grant and opens the hosted meeting in a modal. Nothing is billed until the participant selects **Join**. `externalReference` is your own id, up to 120 characters, stored on the session for your team.
+
+`mode` is `modal` by default. `redirect` navigates the current page, so later events do not return. `returnUrl` must be on the same allowed origin.
+
+## What the participant sees
+
+The meeting asks for the microphone when they join. Camera and screen prompts follow the agent. If the pinned version requires a camera, a blocked camera stops the join. Screen sharing stays optional until the agent asks.
+
+Keep the iframe allow list for camera, microphone, display capture, autoplay, and fullscreen. A stricter Permissions-Policy on the parent page still wins. The meeting document is framed only for the origin on the grant.
+
+## Keys
+
+The public key identifies the deployment. Anyone who can read the page can see it. It cannot read sessions, rotate keys, or skip the origin check. A private `sk_live_` credential does not work in the browser.
+
+The private credential is for a server-side launch. It is shown once. Copy it before you leave the page. Only the last four characters remain visible after that. Rotate or revoke it from **Embed on website**. The previous value stops working. The page says “Public key replaced. Update the website to {key}.” when the public key is rotated.
+
+Disabling the deployment stops existing launch links. An Owner or Admin can enable it again.
+
+## Server-side launch
+
+Use the private credential when context must come from your backend. The browser then only receives a frame URL and a nonce. See [Embed integration reference](/integrations/embed-reference).
+
+## Expected result
+
+`start` opens the hosted meeting. After the participant joins and the call ends, the session appears under **Sessions** as a website session, with the external reference you sent. It does not create a campaign or a participant record. The same published agent can still be used in a campaign.
+
+## Related
+
+- [Embed integration reference](/integrations/embed-reference)
+- [Test and publish an agent](/agents/test-and-publish)
+- [Add a Knowledge Base to an agent](/agents/knowledge)
+- [Embed deployment does not load](/troubleshooting/common-problems)

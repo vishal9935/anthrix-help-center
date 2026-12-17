@@ -1,0 +1,122 @@
+---
+title: "Verify webhook signatures and troubleshoot delivery"
+description: "Check the Standard Webhooks signature on session.data_ready and read the JSON Anthrix sends."
+---
+
+Every Data Delivery POST is signed with the Standard Webhooks signature. Verify the raw body before you trust the JSON. This guide is for the service that receives `session.data_ready`.
+
+You need the signing secret from **Generate signing secret** or **Rotate signing secret**. Use the current secret. Anthrix does not send the secret in the request.
+
+## Headers
+
+| Header | Meaning |
+| --- | --- |
+| `webhook-id` | The event id. It is the same as `id` in the body. A real id starts with `evt_`. A test id starts with `evt_test_`. |
+| `webhook-timestamp` | Unix time, in seconds, when the body was signed. |
+| `webhook-signature` | The signature. It starts with `v1,`. |
+| `content-type` | `application/json` |
+
+Verify the exact bytes you received. Do not re-serialize the JSON before checking the signature.
+
+The official `standardwebhooks` libraries accept the secret as Anthrix showed it, including the `whsec_` prefix.
+
+```javascript
+import { Webhook } from "standardwebhooks";
+
+const webhook = new Webhook(process.env.ANTHRIX_WEBHOOK_SECRET);
+webhook.verify(rawBody, {
+  "webhook-id": headers["webhook-id"],
+  "webhook-timestamp": headers["webhook-timestamp"],
+  "webhook-signature": headers["webhook-signature"]
+});
+```
+
+Reject the request when `verify` throws. Use `webhook-id` as the idempotency key. A retry of the same delivery keeps the same id and sends a new signature for the same body and a new timestamp.
+
+## Envelope
+
+```json
+{
+  "id": "evt_2f0c0b1a-7c1e-4e0a-9c2a-1b6e0d5a9f10",
+  "type": "session.data_ready",
+  "api_version": "1",
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "data": {}
+}
+```
+
+A test from **Test webhook** also has `"test": true`. Its `data` object is a sample: a session id of `test`, status `connected`, kind `embed`, the agent id and name, a participant name of “Test participant”, empty transcript arrays, and Data Capture status `skipped` with reason “Test event.” Do not treat a test body as a real session.
+
+A real delivery does not include `test`.
+
+## Session document
+
+`data` contains these objects.
+
+**session**
+
+- `id`, `status`, `kind`
+- `startedAt`, `endedAt`, `joinedAt` as ISO timestamps, or null
+- `durationSec`
+- `endReason` such as `agent`, `participant`, `timed_out`, `error`, or `not_started`
+- `failureReason`
+- `externalReference`
+- `campaignId`, `campaignName`
+- `embedDeploymentId`, `embedDeploymentName`
+
+**agent**
+
+- `id`, `name`, `versionNumber`
+
+**participant**
+
+- `name`
+- `context`, a map of string values. Keys that look like secrets are omitted.
+
+**transcript**
+
+- `turns`: `{ role, text, at }`. `role` is `user` or `assistant`.
+- `chat`: `{ id, role, text, at }` for in-call chat.
+- `events`: `{ at, name, ok, detail }` plus optional `evidenceId`, `request`, and `response`. Sensitive header-like values inside those strings are replaced with `[redacted]`.
+
+**dataCapture**
+
+- `schemaVersion` is `1`
+- `status` is `completed`, `failed`, `skipped`, or `timed_out` on a delivery, because delivery waits until capture is final
+- `reason` when one was stored
+- `failureCode` when one was stored. `invalid_output` means the result did not match the fields. `transcript_too_large` means the conversation was too large to process. `abandoned` means a pending capture was closed after it did not finish.
+- `fields`: `{ fieldId, key, label, type, status, value, reason }`. Field status is `produced`, `not_found`, `ambiguous`, or `invalid`. `too_long` is the reason when a value exceeded the type limit.
+
+**recording**
+
+- `mode`, `status`, `contentType`, `bytes`, `durationSec`, `readyAt`
+
+**evidence**
+
+- `id`, `source`, `contentType`, `bytes`, `createdAt`
+
+The document does not include your signing secret, tool secret headers, or the system prompt.
+
+## Retries
+
+Return a status from 200 to 299 after you have stored the event, or can store it safely using `webhook-id`.
+
+Anthrix retries a timeout, a connection failure, and HTTP 408, 425, 429, and 500–599. Other HTTP statuses fail immediately. It tries up to 8 times, and it stops 24 hours after the delivery was created. A failed row can be sent again with **Retry** under **Recent deliveries**. That retry keeps the same event id.
+
+Respond quickly. The request is given 10 seconds.
+
+## When nothing arrives
+
+- The session was a test. Tests are excluded. Use **Test webhook** to check the URL, then run a campaign or embed session for a real event.
+- Data Capture is still **Pending**. The event waits until it is final.
+- **Send data capture to a webhook** was off on the version that ran, or the URL was empty.
+- No signing secret exists.
+- The URL was rejected because it is not public HTTPS.
+- Your server returned a non-retryable status, or it failed all 8 attempts.
+- You verified a parsed object instead of the raw body, or you used an old secret after **Rotate signing secret**.
+
+## Related
+
+- [Configure post-session Data Delivery](/integrations/data-delivery)
+- [Understand sessions and session statuses](/sessions/statuses)
+- [Export sessions as CSV](/sessions/export-csv)

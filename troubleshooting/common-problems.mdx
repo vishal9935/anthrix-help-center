@@ -1,0 +1,84 @@
+---
+title: "Troubleshooting"
+description: "Fixes for Anthrix start, join, camera, knowledge, tool, Data Capture, embed, export, and webhook problems."
+---
+
+Match the message in the product, then use the check below. These are limits and errors the current product returns. They are not a list of every network failure a browser can show.
+
+## The agent will not start a test
+
+**Test draft** is hidden when the agent has no face and voice for the current stack. The overview says “Save a face and voice before testing.” Open **Configure agent**, choose a face and voice, and save.
+
+**Start test session** stays disabled when a variable is marked **Required to start a test** and has no value. Enter the value, or turn that box off and save.
+
+An inactive subscription or a plan that cannot start sessions blocks a launch. Wallet balance does not replace an inactive plan. An Owner checks **Billing**.
+
+## A participant cannot join
+
+- The campaign has not been launched, is paused, is completed, or has passed **End date** and **End time**. Links stop when the campaign completes.
+- The person has used every **Attempts per person** (1 to 5).
+- **Queue participants when all session slots are busy** is off, and every simultaneous session is in use. Turn the queue on, or wait for a slot. Website embeds do not use that queue. They return `CAPACITY_FULL`.
+- The launch grant expired after 10 minutes, or it was already used. Start the embed again.
+- Included minutes are exhausted and the wallet cannot hold the session. The embed code is `WALLET_INSUFFICIENT`.
+
+## Camera or screen sharing does not work
+
+- **See the participant camera** or **See a shared screen** is off. **Cam** and **Share** are hidden when the matching option is off.
+- The plan does not include it. Screen perception is not included on Launch. The control shows “Upgrade to Growth to unlock Screen perception”.
+- **Require a working camera to join** is on, and the browser could not open the camera. Turn the box off to allow a microphone-only join, or allow the camera.
+- The agent uses Gemini Live Avatar. That stack does not run camera, screen, or in-call chat tools, and the call has no Chat button.
+- For an embed, the parent page blocked the iframe permission. Keep camera, microphone, and display capture in the iframe `allow` attribute.
+- The agent saves a frame only when the objectives say to keep one. A look without that instruction does not add evidence.
+
+## The agent does not use a knowledge source
+
+- The source is not **Ready**. Uploading, Processing, and Failed sources are not used.
+- The agent is not selected under **Agent access**, or **Save changes** was not selected. The panel says changes take effect after you save.
+- The file is over 10 MB or is not a PDF, DOCX, TXT, or Markdown file.
+- The website deployment was pinned before this link existed. Update the pinned version on **Embed on website**. The deployment keeps the sources from the pin.
+- **Notes** on the agent are reference text, up to 6000 characters. They are not the uploaded file.
+
+## An HTTP tool fails
+
+- The tool is missing a name, description, or HTTPS URL. Save is rejected with “Each tool needs a name, a description, and an HTTPS URL.”
+- The URL is not HTTPS, or the endpoint took longer than **Timeout seconds** (1 to 15).
+- The tool exists only on the draft. The campaign or embed is still pinned to an older version. Publish and pin again.
+- A test calls the real URL. A failure in **Tool events** on the session is the outcome the agent received.
+- Secret header values are write-only. Leaving a new value empty keeps the saved secret. Replacing the header requires a new value.
+
+## Data Capture is incomplete
+
+- Status **Skipped** and “No data capture fields are configured.” Add fields and publish the version that will run.
+- Status **Skipped** and “The session ended before a conversation started.”
+- Status **Pending** means it is still running. The review page says “Processing is still running.”
+- A field shows **Not captured** when its status is **Not found**, **Ambiguous**, or **Invalid**.
+- **Invalid** with reason `too_long` means text was over 2000 characters or long text was over 10000. The value is not shortened.
+- **Failed** with `invalid_output` means the result did not match the fields.
+- **Failed** with `transcript_too_large` means the conversation was too large to process.
+- **Timed out** means capture did not finish. The webhook is still sent after that final status, for a campaign or embed session with delivery enabled. It is not sent for a test.
+
+## Post-call processing and export
+
+Export includes a session only after the call has ended and Data Capture is completed, failed, skipped, or timed out. **Waiting for Data Capture to finish** in the export preview is the count still left out. Active calls are not exported.
+
+The export range is 30 days. A 90-day view on the Sessions list does not extend the file. The download is a CSV named `anthrix-sessions-{from}-to-{to}.csv`. If the file is missing optional columns, those sections were left unchecked. Data Capture columns are always included.
+
+## The embed does not load
+
+Use the table in [Embed integration reference](/integrations/embed-reference). The usual causes are a rotated `pk_live_` key, a disabled deployment, an origin that is not exact, a draft that was never published, or a page policy that blocks `https://anthrixai.com/embed/v1.js`.
+
+## A webhook does not arrive
+
+Use [Verify webhook signatures and troubleshoot delivery](/integrations/verify-webhooks). Confirm the session was not a test, capture is final, the saved URL is public HTTPS, and the current `whsec_` secret is the one you verify with.
+
+## Browser permissions
+
+Join is the user action the browser uses for audio. Autoplay by itself does not grant a microphone. Chrome, Edge, and Firefox prompt inside the frame after Join. Safari needs that user gesture for audio. Allow the microphone for the hosted meeting origin. If the camera is required, allow the camera as well.
+
+## Related
+
+- [Test and publish an agent](/agents/test-and-publish)
+- [Configure camera and screen perception](/agents/camera-and-screen)
+- [Add a Knowledge Base to an agent](/agents/knowledge)
+- [Export sessions as CSV](/sessions/export-csv)
+- [Understand workspace plans, usage and limits](/workspace/plans-and-limits)

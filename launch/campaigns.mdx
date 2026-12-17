@@ -1,0 +1,64 @@
+---
+title: "Create and manage campaigns"
+description: "Pin a published Anthrix agent, import people, export invitation links, and launch a campaign."
+---
+
+A campaign invites people to a conversation with one published agent. Anthrix does not email or text the invitations. Your team shares the links. Open **Campaigns** and select **+ New campaign**.
+
+You need a published, active agent, and a role that can open Campaigns. The plan limits how many campaigns the workspace can hold. Explore includes 1 campaign, including archived campaigns. Launch includes 10, Growth 50, and Scale 100.
+
+## Create the campaign
+
+The create page is **Create a campaign**. The introduction says you can pin an agent, add people, and export links in the next steps.
+
+**Campaign details**
+
+1. **Campaign name**, required, up to 120 characters.
+2. **Description**, optional, up to 2000 characters. The hint says this is shown to operators on the campaign page. People never see it.
+3. **End date** and **End time**. People can join until this time. When it ends, the campaign completes and links stop working. The timezone shown is the workspace timezone.
+
+**Invitation rules**
+
+- A joined call ends at the maximum session duration set on the agent. It also ends when the digital human or the participant ends it.
+- **Attempts per person**, from 1 to 5. A call that starts, and a call the participant ends, each use an attempt. Waiting in line does not.
+
+**Advanced options**
+
+- **Allow another attempt after the agent finishes the call**
+- **Also record video of each call**. Audio is always kept for review. The page notes that video uses LiveKit video egress and a compact 360p file.
+- **Queue participants when all session slots are busy**. When all sessions are in use, people wait in line and can join when a slot is ready. Turn this off to ask them to try again later.
+
+Select **Create campaign and continue**. **Cancel** returns to the campaign list. If required details are missing, the page says “Check the campaign details”.
+
+## Pin, import, and launch
+
+The campaign then walks through:
+
+1. **Choose an agent**. Only a published, active agent can be pinned. Select **Pin this version**. The page shows **Pinned v{number}** after that.
+2. **Add people**. Import a participant CSV. You can **Choose another file** if the preview is wrong.
+3. **Export invitation links**. **Export links** downloads a CSV. Share those links through your own channels. Launching does not send email or SMS.
+4. **Launch campaign**. This is available when the campaign is ready. The confirm title is “Launch this campaign?”.
+
+After launch:
+
+- **Pause** stops an active campaign. **Resume campaign** continues a paused one.
+- **Complete** finishes an active or paused campaign.
+- **Archive** archives it. An archived campaign still counts toward the Explore campaign limit.
+
+You can edit the name, description, queue, and duration before launch with **Save details**.
+
+If you change the agent draft after pinning, the campaign keeps the pinned version. The page can show “Pinned agent has an unpublished draft.” Pin again when you want the newer published version.
+
+## What the participant does
+
+They open the invitation link and join the meeting. The call uses the pinned version, including its greeting, tools, perception, and Data Capture fields. A website embed is a different path and does not create a campaign participant.
+
+## Expected result
+
+The campaign is listed under **Campaigns**. After launch, joined conversations appear under **Sessions** as campaign calls. They are included in CSV export and, if Data Delivery is enabled on the agent version that ran, they can send `session.data_ready`. Test calls are not sent.
+
+## Related
+
+- [Test and publish an agent](/agents/test-and-publish)
+- [Understand sessions and session statuses](/sessions/statuses)
+- [Understand workspace plans, usage and limits](/workspace/plans-and-limits)

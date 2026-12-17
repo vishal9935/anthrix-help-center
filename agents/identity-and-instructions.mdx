@@ -1,0 +1,64 @@
+---
+title: "Configure agent identity and instructions"
+description: "Set the name, purpose, face, voice, behaviour, greeting, and limits on an Anthrix agent."
+---
+
+Set who the digital human is, how it speaks, and what it must not do. Open the agent and select **Configure agent**.
+
+You need an existing agent. Changes stay on the draft until you publish.
+
+## Identity
+
+Step 01 is **Identity**. The heading is “Name, purpose, and the face people meet.”
+
+1. **Internal name** is the name your team sees. It is required, up to 80 characters.
+2. **Spoken name** is required. The prompt starts with “You are {name}.” Up to 80 characters.
+3. **Purpose** is required, up to 2000 characters. Say what a successful conversation is for.
+4. **Audience** is optional, up to 200 characters.
+5. **Face** chooses the person participants see. The field waits on “Loading the faces for this workspace.” until faces are available.
+6. **Voice** chooses the spoken voice.
+
+Select **Save draft** if the button shows unsaved changes.
+
+## Behaviour
+
+Step 02 is **Behaviour**. The heading is “Tone, rules, limits, and the closing line.”
+
+- **Tone** is one of warm, professional, formal, or neutral.
+- **Reply length** is brief or normal.
+- **One thing at a time** keeps the agent on a single point.
+- Rules you can turn on: “Do not repeat a fact the participant already gave”, “Ask a follow-up when an answer is unclear”, “Ask before a tool that changes something”, “Use simple language”, and “Return to the purpose when the conversation drifts”.
+- Situation lines, up to 400 characters each: **Confused**, **Refuses to answer**, **Off topic**, **Does not know**, **Frustrated**, and **Incomplete answer**.
+- Limits: **Do not invent facts**, **Do not make the business decision**, and **Stay on this purpose**.
+- **Never** is free text, up to 1000 characters.
+- **Closing line** is what the agent says when it ends the call. It is required when **End the call** is on. Keep it to one short sentence. Up to 400 characters.
+- **Additional instructions** is up to 6000 characters.
+
+## Experience
+
+Step 03 is **Experience**. The heading is “Language, greeting, and how quickly the agent replies.”
+
+- **Language** is the language of the conversation.
+- **Greeting** is required. The agent says this greeting exactly.
+- **Say this is an AI at the start of the call** adds that disclosure.
+- **Reply timing** is how long the agent waits after the person stops talking. The choices are quick, natural, and patient.
+
+## Safety
+
+Step 08, **Safety**, is not a form you fill in. The platform always tells the model to speak in sentences, stop when the participant interrupts, and say the greeting exactly. Facts about the participant are treated as data. When end call is on, the closing line and the hang-up happen in the same turn. The limits from Behaviour are added to that.
+
+## Duration
+
+On Capabilities, **Maximum session duration** is talk time after the participant joins. You can set it from 1 minute up to the plan maximum. The test bench, an invitation, and an embed all use this value. A change applies to the next call.
+
+Plan maximums are 10 minutes on Explore, 15 on Launch, 25 on Growth, and 30 on Scale.
+
+## Expected result
+
+**Test draft** uses these settings immediately after you save. A campaign or website keeps the published version until you publish again and pin the new version.
+
+## Related
+
+- [Test and publish an agent](/agents/test-and-publish)
+- [Configure camera and screen perception](/agents/camera-and-screen)
+- [Configure Data Capture fields](/agents/data-capture)

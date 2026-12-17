@@ -1,0 +1,73 @@
+---
+title: "Understand sessions and session statuses"
+description: "How Anthrix labels a call, who ended it, and when Data Capture is finished."
+---
+
+**Sessions** lists conversations from tests, campaigns, and website embeds. The page introduction is “Review conversations across your agents, campaigns and embedded experiences.” Times use the workspace timezone, shown as “Workspace time”.
+
+Open a row to review one session. **Export sessions** downloads a CSV of finished sessions. It is separate from the on-screen list.
+
+## Call status
+
+The list filters are **Active**, **Connected**, and **Failed**. The page says call status and ending reason are separate. **Connected** means the participant joined before the session ended.
+
+| Status you see | Meaning |
+| --- | --- |
+| Active | The session is still in progress, or it is still connecting. |
+| Connected | The participant joined, and the session has ended. |
+| Failed | The participant did not join, or the session did not start. |
+
+**Ended by** is separate. After a call that started, it is **Agent**, **Participant**, **Timed out**, or **Error**. If it never started, it is **Not started**.
+
+On the session, **How it ended** uses the same labels:
+
+- **Agent** — the agent ended the call.
+- **Participant** — the participant ended the call.
+- **Timed out** — the session reached its duration limit, unless a more specific failure sentence was stored.
+- **Error** — the session failed after the participant joined.
+- **Not started** — the participant did not join. The failure sentence is shown when one was stored.
+
+Anthrix does not mark a session as “Left early” or “Completed” as a goal. Goal completion belongs in Data Capture fields you define.
+
+## Where the session came from
+
+The review page labels the source:
+
+- **Test call** for a draft test
+- **Campaign call** for a campaign
+- **Website** with the pinned version, for an embed
+
+Duration is measured from participant join. Before that, the metric says “No call duration”.
+
+## Data Capture status
+
+Data Capture is produced after the conversation ends. The review panel is titled **Data capture**, with the subtitle “Produced after the conversation ends”.
+
+| Status | What you see |
+| --- | --- |
+| Not started | Capture has not run. |
+| Pending | “Processing is still running.” Fields appear when it finishes. |
+| Completed | Each field shows its value, or **Not captured**. |
+| Skipped | The reason, or “Skipped”. |
+| Failed | “Data capture did not succeed.” |
+| Timed out | “Data capture timed out before it finished.” |
+| Unavailable | No Data Capture result was stored on the session. |
+
+Two skip reasons are exact:
+
+- “No data capture fields are configured.”
+- “The session ended before a conversation started.”
+
+A field of its own can be **Produced**, **Not found**, **Ambiguous**, or **Invalid**. **Not found**, **Ambiguous**, **Invalid**, or an empty value is shown as **Not captured**.
+
+A capture that stays pending is settled as **Timed out**. Export waits until capture is completed, failed, skipped, or timed out. Active calls are not in the export.
+
+## Recording
+
+The recording metric follows the session. **Audio only** means audio was kept. **Video composite** means video recording was on for that campaign. **No media file** means there is no media file. Transcript review remains available when a recording is not ready. The player says “Use the transcript to jump to a moment in this call.” when a recording URL is ready.
+
+## Related
+
+- [Review a session transcript and captured results](/sessions/review)
+- [Export sessions as CSV](/sessions/export-csv)
+- [Generate session summaries and reports](/agents/session-summaries)

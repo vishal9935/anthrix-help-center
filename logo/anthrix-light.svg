@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 40" role="img" aria-label="Anthrix">
+  <path d="M6 34c0-14 8.5-26 16-26" fill="none" stroke="#241E66" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M50 34c0-14-8.5-26-16-26" fill="none" stroke="#241E66" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="28" cy="15.5" r="3.6" fill="#5B4BE8"/>
+  <path d="M20.5 29.5 28 18.5 35.5 29.5 28 25.2Z" fill="#5B4BE8"/>
+  <text x="62" y="27" fill="#191A2C" font-family="Segoe UI, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="650">Anthrix</text>
+</svg>

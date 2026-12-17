@@ -1,0 +1,140 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Anthrix Help Center",
+  "description": "Guides for building, configuring, and deploying purpose-driven AI digital humans with Anthrix.",
+  "colors": {
+    "primary": "#5B4BE8",
+    "light": "#7C6FF0",
+    "dark": "#3D32B8"
+  },
+  "logo": {
+    "light": "/logo/anthrix-light.svg",
+    "dark": "/logo/anthrix-dark.svg",
+    "href": "https://anthrixai.com"
+  },
+  "favicon": "/favicon.png",
+  "navbar": {
+    "links": [
+      {
+        "label": "Anthrix",
+        "href": "https://anthrixai.com"
+      },
+      {
+        "label": "Pricing",
+        "href": "https://anthrixai.com/pricing"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Open Anthrix",
+      "href": "https://anthrixai.com/signin"
+    }
+  },
+  "footer": {
+    "links": [
+      {
+        "header": "Anthrix",
+        "items": [
+          { "label": "Website", "href": "https://anthrixai.com" },
+          { "label": "Pricing", "href": "https://anthrixai.com/pricing" },
+          { "label": "How access works", "href": "https://anthrixai.com/how-access-works" },
+          { "label": "Contact", "href": "https://anthrixai.com/contact" }
+        ]
+      },
+      {
+        "header": "Help Center",
+        "items": [
+          { "label": "Getting started", "href": "/getting-started/what-is-anthrix" },
+          { "label": "Build an agent", "href": "/agents/identity-and-instructions" },
+          { "label": "Launch conversations", "href": "/launch/campaigns" },
+          { "label": "Sessions and results", "href": "/sessions/statuses" },
+          { "label": "Integrations", "href": "/integrations/data-delivery" },
+          { "label": "Plans and limits", "href": "/workspace/plans-and-limits" }
+        ]
+      },
+      {
+        "header": "Support",
+        "items": [
+          { "label": "support@anthrixai.com", "href": "mailto:support@anthrixai.com" }
+        ]
+      }
+    ]
+  },
+  "seo": {
+    "indexing": "all",
+    "metatags": {
+      "canonical": "https://help.anthrixai.com"
+    }
+  },
+  "search": {
+    "prompt": "Search guides for agents, campaigns, sessions, and webhooks"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Getting started",
+        "icon": "compass",
+        "pages": [
+          "getting-started/what-is-anthrix",
+          "getting-started/workspace",
+          "getting-started/create-your-first-agent"
+        ]
+      },
+      {
+        "group": "Build and configure agents",
+        "icon": "sliders-horizontal",
+        "pages": [
+          "agents/identity-and-instructions",
+          "agents/knowledge",
+          "agents/http-tools",
+          "agents/camera-and-screen",
+          "agents/data-capture",
+          "agents/session-summaries",
+          "agents/test-and-publish"
+        ]
+      },
+      {
+        "group": "Launch conversations",
+        "icon": "rocket",
+        "pages": [
+          "launch/campaigns",
+          "launch/website-embed"
+        ]
+      },
+      {
+        "group": "Sessions and results",
+        "icon": "messages-square",
+        "pages": [
+          "sessions/statuses",
+          "sessions/review",
+          "sessions/export-csv"
+        ]
+      },
+      {
+        "group": "Integrations and developer guides",
+        "icon": "code",
+        "pages": [
+          "integrations/data-delivery",
+          "integrations/verify-webhooks",
+          "integrations/embed-reference"
+        ]
+      },
+      {
+        "group": "Workspace, plans and account",
+        "icon": "building-2",
+        "pages": [
+          "workspace/plans-and-limits",
+          "workspace/members"
+        ]
+      },
+      {
+        "group": "Troubleshooting and FAQs",
+        "icon": "life-buoy",
+        "pages": [
+          "troubleshooting/common-problems"
+        ]
+      }
+    ]
+  }
+}

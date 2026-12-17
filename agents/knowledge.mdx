@@ -1,0 +1,71 @@
+---
+title: "Add a Knowledge Base to an agent"
+description: "Upload a PDF, Word, text, or Markdown file and choose which Anthrix agents can use it."
+---
+
+Give an agent documents it can draw on during a conversation, and variables that change from person to person. Open **Knowledge** for files. Open the agent’s **Knowledge and context** step for variables and notes.
+
+You need a workspace that can open Knowledge and the agent you want to attach.
+
+## Upload a document
+
+1. Open **Knowledge**.
+2. Drop a file on **Upload knowledge document**, or select **Browse files**.
+3. Wait until the status is **Ready**.
+
+Accepted files are PDF, DOCX, TXT, and Markdown. The maximum size is 10 MB. The list can be filtered by **All statuses** or by file format. Statuses you will see are **Uploading**, **Processing**, **Ready**, and **Failed**.
+
+Only a **Ready** source can be used in a conversation. A file that is still processing or has failed is not used.
+
+## Choose which agents can use it
+
+1. Open the source. The details panel is titled with the file name. The subtitle is “Details and agent access”.
+2. Under **Agent access**, select the agents that may use this source.
+3. Optionally change **Display name**. It identifies the source in the workspace, up to 120 characters.
+4. Select **Save changes**.
+
+The panel says: “Only selected agents can use this source in conversation. Changes take effect after you save.” **Cancel** closes without saving. **Delete source** asks you to confirm with **Delete source** or **Keep source**.
+
+## See the link on the agent
+
+1. Open the agent and go to step 04, **Knowledge and context**.
+2. Under **Linked knowledge**, each attached file is listed with its status.
+3. If none are attached, the page says “No files linked to this agent yet.”
+4. **Manage in Knowledge** returns to the Knowledge page.
+
+Link the file before you publish if a campaign or website should use it. A website deployment keeps the knowledge sources that were current when that deployment was pinned or its pinned version was updated. Changing links later does not change that deployment until you update it. A test uses the current draft and the current Ready links.
+
+## Variables and notes
+
+On the same step, a variable is context for one participant. The page says the agent may say it to confirm what is already known, including in the greeting. Example values fill the preview and the test bench.
+
+Select **Add variable** and set:
+
+- **Key** and **Label**, both required.
+- **Description**. This says what the value means. It is not a question to ask.
+- **Type**: text, long text, number, or email.
+- **Required to start a test**, when the test bench must have this value.
+- **Default value** and **Example value**.
+
+An agent has at most 12 variables. For a website launch, text is limited to 200 characters, long text to 2000, and a key may include one dot, such as `candidate.first_name`. `participant_id` is reserved. Unknown keys sent from a website are rejected.
+
+**Notes** is reference material, not instructions. The limit is 6000 characters.
+
+Remove a variable with **Remove variable**.
+
+## Expected result
+
+A Ready source selected for this agent appears under **Linked knowledge**. During a later conversation the agent can draw on that source. The workspace does not show a customer control for how retrieval is ranked. That mode is set for the workspace outside this page.
+
+## Limitations
+
+- Files over 10 MB, or files that are not PDF, DOCX, TXT, or MD, are not accepted.
+- Linking a source that is not Ready does not make its contents available yet.
+- Notes are not a substitute for a linked file, and a linked file is not a substitute for the purpose and instructions on earlier steps.
+
+## Related
+
+- [Configure HTTP tools](/agents/http-tools)
+- [Test and publish an agent](/agents/test-and-publish)
+- [Deploy an agent on a website using Embed](/launch/website-embed)
+- [Agent does not use a knowledge source](/troubleshooting/common-problems)

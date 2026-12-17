@@ -1,0 +1,83 @@
+---
+title: "Configure post-session Data Delivery"
+description: "Send one signed session.data_ready webhook after Anthrix Data Capture is final."
+---
+
+Data Delivery posts one JSON event to an HTTPS URL you own. It runs after the session has ended and Data Capture is final. It does not run when the call ends if capture is still pending, and it does not send a separate `session.ended` event.
+
+Open the agent and go to step 07, **Data delivery**. The heading says “After the session ends and data capture is final.”
+
+You need an HTTPS endpoint that can accept a JSON POST, and a workspace role that can edit the agent.
+
+## Turn it on
+
+1. Select **Send data capture to a webhook**.
+2. Enter **HTTPS URL**. The placeholder is `https://example.com/anthrix`. The limit is 2000 characters.
+3. Save the agent. The test uses the webhook saved on the agent. If the URL is unsaved, the page says “Save the agent before testing.”
+
+The page says: “Delivery runs after the session ends, once data capture is final. One HTTPS address. The signing secret is kept separate from the agent draft.”
+
+Anthrix checks the URL when you save and when it connects. It must be a public HTTPS address. Redirects are not followed. Private and local addresses are rejected.
+
+## Signing secret
+
+1. Select **Generate signing secret** the first time. Later the button is **Rotate signing secret**.
+2. Copy the secret from the **Signing secret** panel. The page says: “Copy this secret now. It is shown only from this response and is not saved in the draft.”
+3. Select **Hide secret** after you have stored it. It is not shown again. The page then says a signing secret is saved, with its version.
+
+The secret starts with `whsec_`. Keep it on your server. Rotating creates a new version. Deliveries sign with the current secret.
+
+**Test webhook** stays disabled until a secret exists, the URL is saved, and the URL is acceptable. The button shows **Sending…** while the test runs. A success says “The test was accepted” and includes the HTTP status when there is one.
+
+Generate a signing secret before sending a test. If you have not, the action reports that a signing secret is required.
+
+## Which sessions send an event
+
+One event type is sent: `session.data_ready`.
+
+A delivery is created when all of these are true:
+
+- The session is not a test and not a guide.
+- The session is no longer active or connecting.
+- Data Capture is final: completed, failed, skipped, or timed out.
+- The agent version that ran had delivery enabled and a URL.
+- A signing secret exists and the URL is still acceptable.
+
+Campaign sessions and website embed sessions are included. Test sessions are not. Each session sends this event once. A later retry uses the same event id.
+
+The test button sends a sample. It does not create a delivery row and it does not retry. The sample body includes `"test": true` and a small `data` object, not a full session.
+
+## What your server receives
+
+The POST body is JSON:
+
+```json
+{
+  "id": "evt_...",
+  "type": "session.data_ready",
+  "api_version": "1",
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "data": {}
+}
+```
+
+`data` on a real delivery is the session document: `session`, `agent`, `participant`, `transcript`, `dataCapture`, `recording`, and `evidence`. The fields are described in [Verify webhook signatures and troubleshoot delivery](/integrations/verify-webhooks).
+
+Respond with an HTTP status from 200 to 299. Anthrix waits up to 10 seconds for that response.
+
+## Recent deliveries
+
+**Recent deliveries** lists attempts for this agent. **Retry** is available on a failed delivery. Only a failed delivery can be retried.
+
+Statuses move from pending, through delivery, to **delivered** or **failed**. A timeout or a status of 408, 425, 429, or 500 and above is retried. Other HTTP errors fail without a retry. Anthrix tries up to 8 times and stops retrying 24 hours after the delivery was created.
+
+## Expected result
+
+**Test webhook** reaches your URL with a signed test body. After a real campaign or embed session finishes Data Capture, your URL receives one `session.data_ready` POST. The same session is not sent again for a second event type.
+
+## Related
+
+- [Verify webhook signatures and troubleshoot delivery](/integrations/verify-webhooks)
+- [Configure Data Capture fields](/agents/data-capture)
+- [Understand sessions and session statuses](/sessions/statuses)
+- [Export sessions as CSV](/sessions/export-csv)

@@ -1,0 +1,85 @@
+---
+title: "Export sessions as CSV"
+description: "Download finished Anthrix sessions as a UTF-8 CSV spreadsheet, and choose which extra sections to include."
+---
+
+**Export sessions** downloads finished sessions as a CSV file. Excel and other spreadsheets open it. The download is not a JSON file. JSON is used for the `session.data_ready` webhook, not for this button.
+
+Open **Sessions** and select **Export sessions**. You need a workspace that can open Sessions. The download uses your signed-in browser session.
+
+## What is included by default
+
+The dialog is titled **Export sessions**. The subtitle is “Choose the sessions and details you want in your CSV.”
+
+Every export includes:
+
+- Session ID
+- Status
+- Agent
+- Participant
+- Started
+- Ended
+- Duration seconds
+- External reference
+- Campaign
+- Embed
+- Data capture status
+- One column for each Data Capture field label
+
+Field columns are ordered by the field key. If two fields share a label, the later key is named `{label} ({key})`.
+
+A produced value is written as text. **Not captured** is written when the field was not found, invalid, or empty. **Ambiguous** is written when the field was ambiguous. **Invalid** is written when the field was invalid.
+
+The hint in the dialog says: “Standard session information and Data Capture fields are included in every export.” Long reports stay in those columns. Leaving extra sections off does not remove Data Capture.
+
+## Optional sections
+
+These are off until you select them:
+
+| Option | What it adds |
+| --- | --- |
+| Transcript | The spoken conversation, with each speaker. |
+| Chat | Messages typed during the call. |
+| Tool activity | Tools called by the agent and their outcomes. |
+| Participant details | Context collected for the participant. |
+| Recording & evidence | Recording status and evidence references. |
+| Session diagnostics | Source, agent version, end reason, failure reason, and the data capture note. |
+
+Turning a section on does not refresh the preview count. Changing the dates, agent, status, or search does. Select **Preview** again after those changes.
+
+## Which sessions are included
+
+Set the date range, agent, status, and search, then select **Preview**.
+
+- The range cannot be longer than 30 days, including the end date. The on-screen Sessions list can look back 90 days. Export stays at 30.
+- Status choices are **All statuses**, **Connected**, and **Failed**. Active calls are not a choice, and they are never in the file.
+- If the Sessions page filter is **Active**, the dialog opens on **All statuses**.
+- Search matches the participant, session id, campaign name, embed deployment name, and external reference. It does not search the agent name. Filter by agent with the agent control.
+- The scope note says: “All matching sessions across Test, Campaign and Embed sources are considered.”
+
+The preview shows **Sessions ready to export** and **Waiting for Data Capture to finish**. A session is ready when the call has ended and Data Capture is completed, failed, skipped, or timed out. Rows still waiting are counted in the second number and are left out of the file.
+
+## Download
+
+1. Select **Preview** and read the two counts.
+2. Select the optional sections you need.
+3. Select the download control once.
+
+The button shows **Preparing CSV…** until the file headers arrive, then **Downloading CSV…** until the browser has the file. Extra clicks while that is happening are ignored. **Close** stays available and cancels the download.
+
+The file name looks like `anthrix-sessions-YYYY-MM-DD-to-YYYY-MM-DD.csv`. The file starts with a byte-order mark so Excel reads it as UTF-8. A cell that begins with `=`, `+`, `-`, or `@` is prefixed so a spreadsheet does not treat it as a formula.
+
+The whole file is held in the browser until you save it. A very large export, especially with transcripts and long reports, takes more memory and more time.
+
+## Limits
+
+- Unsigned visitors cannot download. The request has to come from a signed-in Sessions page.
+- Sessions whose Data Capture is still pending are excluded, even if the call has ended.
+- There is no per-row checkbox and no background export queue. The filter in the dialog is the selection.
+
+## Related
+
+- [Understand sessions and session statuses](/sessions/statuses)
+- [Review a session transcript and captured results](/sessions/review)
+- [Configure post-session Data Delivery](/integrations/data-delivery)
+- [Generate session summaries and reports](/agents/session-summaries)

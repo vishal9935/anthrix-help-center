@@ -1,0 +1,149 @@
+---
+title: "Embed integration reference"
+description: "The Anthrix website embed script, VideoAgent methods, context variables, and server-side launch."
+---
+
+This is the contract for **Embed on website**. The walkthrough is in [Deploy an agent on a website using Embed](/launch/website-embed). Methods below are the ones the embed script exposes. There is no separate framework package.
+
+## Script
+
+```html
+<script src="https://anthrixai.com/embed/v1.js"></script>
+```
+
+The script talks to the Anthrix host that served it. Initialise after it has loaded. If `window.VideoAgent` is missing, the script did not load. Check the URL and any content-security policy that blocks it.
+
+## VideoAgent.init
+
+```javascript
+const agent = VideoAgent.init({
+  publicKey: "pk_live_..."
+});
+```
+
+`publicKey` is the deployment’s public key. A private `sk_live_` credential will not work here.
+
+## start
+
+```javascript
+await agent.start({
+  context: {
+    "candidate.first_name": "Alex",
+    "candidate.email": "alex@example.com"
+  },
+  externalReference: "application-10234",
+  mode: "modal",
+  returnUrl: "https://careers.example.com/thanks"
+});
+```
+
+- `context` is checked against the pinned version.
+- `externalReference` is optional, up to 120 characters.
+- `mode` is `modal` or `redirect`. Redirect leaves the page, so later events do not return.
+- `returnUrl` must be on an allowed origin.
+
+`start` creates a launch grant that expires after 10 minutes. The grant is single-use. Opening the modal does not extend it. Calling `start` again while a session is open throws. Call `close` first.
+
+Nothing is billed until the participant selects **Join**.
+
+## Events
+
+`on` returns a function that removes the listener.
+
+| Event | When |
+| --- | --- |
+| `ready` | The client is ready. |
+| `session.started` | The meeting started. |
+| `session.ended` | The meeting ended. |
+| `session.failed` | Start or the meeting failed. |
+| `closed` | The modal closed. |
+
+Payloads can include a status, an optional reason, and an optional session id. They do not include LiveKit tokens, instructions, context, or transcripts.
+
+```javascript
+const stop = agent.on("session.failed", (event) => {
+  console.error(event.payload.reason);
+});
+```
+
+## close, destroy, and open
+
+- `close` asks the meeting to end and removes the modal.
+- `destroy` closes it and removes listeners.
+- `VideoAgent.open({ frameUrl, nonce })` opens a launch your server already created. Do not pass the private credential.
+
+## Context variables
+
+Keys look like `candidate.first_name`. One dot is allowed. `participant_id` is reserved. An agent has at most 12 variables.
+
+| Type | Limit |
+| --- | --- |
+| text | 200 characters |
+| long text | 2000 characters |
+| number | A numeric value. You may send it as text. |
+| email | An email string |
+
+A required variable must be present unless the published version has a default. Unknown keys are rejected. Defaults apply when the browser omits a key. More than 12 keys, or a context body over the platform limit, is rejected before a grant is stored.
+
+Error codes: `UNKNOWN_VARIABLE`, `MISSING_VARIABLE`, `INVALID_VARIABLE`.
+
+Browser context is not proof of identity. Send values from your server when they have to match your system of record.
+
+## Server-side launch
+
+```javascript
+const response = await fetch("https://anthrixai.com/api/v1/public/embeds/server-launches", {
+  method: "POST",
+  headers: {
+    authorization: `Bearer ${process.env.ANTHRIX_EMBED_SECRET}`,
+    "content-type": "application/json",
+    "idempotency-key": "application-10234"
+  },
+  body: JSON.stringify({
+    parentOrigin: "https://careers.example.com",
+    externalReference: "application-10234",
+    context: {
+      "candidate.first_name": "Alex",
+      "candidate.email": "alex@example.com"
+    }
+  })
+});
+const launch = await response.json();
+```
+
+`parentOrigin` must be one of the deployment’s allowed origins. The response contains `frameUrl`, `nonce`, and `expiresAt`. Give the browser only the frame URL and nonce:
+
+```javascript
+const agent = VideoAgent.open({
+  frameUrl: launch.frameUrl,
+  nonce: launch.nonce
+});
+```
+
+Store the private credential in the server environment. Never send it to browser JavaScript. The meeting, admission, wallet, and capacity rules match a browser launch.
+
+## Errors you can handle
+
+| Message | What to do |
+| --- | --- |
+| Invalid deployment key | Copy the current `pk_live_` key. A private key will not work in the page. |
+| Deployment disabled | An owner or admin turned it off. Enable it on Embed on website. |
+| Origin not allowed | Add the exact HTTPS origin, including a non-default port. |
+| Invalid, expired, or consumed launch grant | Call `start` again. Grants last 10 minutes and are single-use. |
+| Agent version unavailable | Pin a published version. Drafts are not used. |
+| Missing required variable | Send the key, or publish a default. Code `MISSING_VARIABLE`. |
+| Unknown variable | Remove the key or publish a version that defines it. Code `UNKNOWN_VARIABLE`. |
+| Invalid value type | Match text, long text, number, or email, and the length limit. Code `INVALID_VARIABLE`. |
+| Browser microphone or camera blocked | Allow the device for the hosted meeting. The iframe `allow` attribute has to delegate it. |
+| HTTPS missing | Serve the site over HTTPS, except for localhost. |
+| Capacity unavailable | Every included session slot is in use. Code `CAPACITY_FULL`. Website sessions are not placed in a campaign queue. |
+| Wallet insufficient | Included minutes are used up and the wallet cannot hold the session. Code `WALLET_INSUFFICIENT`. |
+| Subscription inactive | An owner has to activate the subscription. Wallet balance does not replace an inactive plan. |
+| SDK failed to load | Confirm `/embed/v1.js` is allowed by the page policy. |
+| Modal failed to open | Call `start` after the document loads, or use `mode: "redirect"`. |
+
+## Related
+
+- [Deploy an agent on a website using Embed](/launch/website-embed)
+- [Add a Knowledge Base to an agent](/agents/knowledge)
+- [Understand workspace plans, usage and limits](/workspace/plans-and-limits)

@@ -1,0 +1,61 @@
+---
+title: "Test and publish an agent"
+description: "Talk to an Anthrix draft, then publish an immutable version that campaigns and websites can pin."
+---
+
+A test uses the draft you are editing. A campaign and a website deployment use a published version. Publish when the draft is the behaviour you want new launches to pin.
+
+You need an agent with a face and voice saved. Required variables must have values before a test can start, unless you turn off **Required to start a test**.
+
+## Test the draft
+
+1. Open the agent.
+2. Select **Test draft**. The same link is on the configure page.
+3. On the test page, select **Start test session**. The button shows **Starting…** while the session opens.
+4. Join the meeting and hold the conversation you expect a participant to have.
+5. Leave the call when you have seen the greeting, any tool you care about, and the closing behaviour.
+
+The test is a real session. It appears under **Sessions** as a test call. HTTP tools call the real URLs saved on the draft. Data Capture runs after the call if the draft has fields and the conversation had at least one turn.
+
+Test sessions are not sent to the Data Delivery webhook.
+
+If the agent is inactive, **Test draft** is not shown. Save a face and voice first.
+
+## Publish
+
+Publishing creates a new immutable version from the current draft. It does not edit versions you already published.
+
+1. On **Configure**, select **Publish**. If you still have unsaved edits, the button is **Save & publish**.
+2. The dialog title is **Publish this draft**, or **Save and publish** when edits will be saved first.
+3. Optionally enter **Release note (optional)**.
+4. Confirm with **Publish** or **Save & publish**. **Cancel** closes the dialog.
+5. A toast says “Published version {number}.”
+
+The confirm text says that publishing creates a new immutable version, and that campaigns keep their pinned version until you pin again.
+
+**Publish** stays disabled until the draft can be published, including a saved face and voice and the experience for this workspace.
+
+## Version history
+
+**View Version History** opens the history. It is not shown inline on the configure page. The table includes when each version was **Published**. **Close** leaves the history.
+
+**Restore** copies the greeting, setup, tools, and variables from that version into the draft. Name, language, face, and voice stay as they are. The hint says to publish again to make the restored draft live for new pins. If the draft has unsaved edits, restore asks you to confirm. A toast says “Restored version {number} into the draft. Publish when ready.”
+
+Opening publish closes the history modal.
+
+## What keeps the old version
+
+- A campaign stays on the version you pinned until you pin again. The campaign page can warn “Pinned agent has an unpublished draft.”
+- **Embed on website** uses only a published version. Drafts are never used. Changing the draft, or publishing a newer version, does not change a deployment until you pin the new version on that deployment.
+- The test bench always follows the draft, including unpublished edits after you save them.
+
+## Expected result
+
+**Test draft** opens a conversation on the draft. After publish, the new version number is in the history. New pins can select it. Existing campaigns and website deployments stay where they were.
+
+## Related
+
+- [Create your first AI digital human](/getting-started/create-your-first-agent)
+- [Create and manage campaigns](/launch/campaigns)
+- [Deploy an agent on a website using Embed](/launch/website-embed)
+- [Understand sessions and session statuses](/sessions/statuses)

@@ -1,0 +1,55 @@
+---
+title: "Create your first AI digital human"
+description: "Create a blank Anthrix agent and open the eight configuration steps."
+---
+
+Create an agent, give it a purpose, and open the configuration page. This is the path for a person who already has a workspace.
+
+You need a workspace role that can open Agents. The plan limits how many agents the workspace can hold.
+
+## Create a blank agent
+
+1. Open **Agents**.
+2. Select **+ Create agent**.
+3. On **Create an agent**, select **Start blank**. The button shows **Creating…** while the agent is saved.
+4. Anthrix opens **Configure**, with the internal name **New agent**.
+
+**Start blank** creates a draft with a default face, voice, English, and the greeting “Hello. How can I help?”. You replace those on the next page.
+
+The same page also offers **Create with Grok**, **Create with Claude**, and **Create with ChatGPT**. Those assistants write a draft through the Anthrix connector. A blank agent does not require them. ChatGPT can write a draft only on a Business, Enterprise, or Edu plan for that assistant.
+
+## What you set next
+
+Configuration is eight steps. Use **Continue** and **Back** to move between them. Nothing is published until you choose **Publish** or **Save & publish**.
+
+| Step | Section | What you set |
+| --- | --- | --- |
+| 01 | Identity | Internal name, spoken name, purpose, audience, face, and voice |
+| 02 | Behaviour | Tone, reply length, rules, situations, limits, and the closing line |
+| 03 | Experience | Language, greeting, and reply timing |
+| 04 | Knowledge and context | Variables, notes, and linked files |
+| 05 | Capabilities | End the call, duration, camera, screen, chat, and HTTP tools |
+| 06 | Data capture | Fields produced after the conversation ends |
+| 07 | Data delivery | Optional webhook after Data Capture is final |
+| 08 | Safety | Rules the platform always applies. This step is not a list of extra switches. |
+
+New agents start with camera perception and screen perception off, on every plan. In-call chat is off until you turn on **Chat during the meet**.
+
+## Save the draft
+
+- **Save** stores the draft when there is nothing new to write.
+- **Save draft** appears when you have unsaved changes. The page also shows **Unsaved changes**.
+- **Test draft** opens a test of this draft. It is unavailable until a face and voice are saved. The link is replaced by “Save a face and voice before testing.” when the agent is inactive.
+- **Publish** is a separate action. A test does not publish the agent.
+
+If the agent used an earlier stack, the overview says to choose a face and voice for the current stack and save before it can be tested.
+
+## Expected result
+
+The agent appears under **Agents**. Its overview shows **Test draft**, **Embed on website**, and **Configure agent**. A website deployment and a campaign still need a published version. The test uses the draft.
+
+## Related
+
+- [Configure agent identity and instructions](/agents/identity-and-instructions)
+- [Test and publish an agent](/agents/test-and-publish)
+- [Add a Knowledge Base to an agent](/agents/knowledge)

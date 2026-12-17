@@ -1,0 +1,57 @@
+---
+title: "Generate session summaries and reports"
+description: "Use a long-text Data Capture field when Anthrix should write a summary or report after the call."
+---
+
+A session summary or report is a Data Capture field. Anthrix does not have a separate summary switch. You describe the written output on a **Long text** field, and it is produced once, after the conversation ends.
+
+You need an agent and a clear description of the document you want. Publish if a campaign or website should use the new field.
+
+## Add the output
+
+1. Open the agent and go to step 06, **Data capture**.
+2. Select **Add field**.
+3. Set **Key** to something stable, such as `session_summary` or `inspection_report`.
+4. Set **Label** to the name operators should see, such as Session summary.
+5. Set **Type** to **Long text**. The hint on that type says it is how a summary, inspection report, or other written output is requested.
+6. In **Description**, say what the output must contain, the order of sections, and what to do when the conversation never mentioned a point. Up to 2000 characters.
+
+You can add fact fields beside the report. One capture run fills every field. Do not add a second field that repeats the same report unless you want both columns.
+
+Example description:
+
+```text
+Write a session summary for the operator. Include who the participant was,
+what they asked, what was confirmed, and any next step the agent stated.
+Do not invent a decision the agent was not allowed to make. If a point was
+not discussed, say that it was not discussed.
+```
+
+## Read the result
+
+1. Open **Sessions** after the call has ended.
+2. Open the session.
+3. In **Data capture**, find the label you set. A finished long-text value is shown in full on that row.
+4. While the status is **Pending**, the page says “Processing is still running.” and “Fields appear here when data capture finishes.”
+
+The same text is a column in the CSV export. Data Capture fields are included in every export. You do not have to select an extra section to include them. A long report makes that column long.
+
+## When a summary is missing
+
+- **Skipped**, “No data capture fields are configured.” The published version the call used has no fields. Add the field, publish, and pin that version.
+- **Skipped**, “The session ended before a conversation started.” There was nothing to summarise.
+- **Not captured** on that field means the result did not produce a value. The field status may be **Not found**, **Ambiguous**, or **Invalid**.
+- **Failed** means the capture did not succeed. A conversation that is too large to process fails with the code `transcript_too_large`. A result that does not match the fields fails with `invalid_output`.
+- **Timed out** means capture did not finish. The page says “Data capture timed out before it finished.”
+- **Invalid** with reason `too_long` means the text was longer than 10000 characters. It is not cut down to fit.
+
+## Expected result
+
+A completed session shows the summary under the field label, and the same text is in the CSV under that label. The webhook `session.data_ready`, if you enabled it, includes the same capture result. It is sent only after capture is final, including when the final status is failed, skipped, or timed out.
+
+## Related
+
+- [Configure Data Capture fields](/agents/data-capture)
+- [Review a session transcript and captured results](/sessions/review)
+- [Export sessions as CSV](/sessions/export-csv)
+- [Configure post-session Data Delivery](/integrations/data-delivery)

@@ -1,0 +1,54 @@
+---
+title: "Understand workspace plans, usage and limits"
+description: "Explore, Launch, Growth, and Scale limits for minutes, call length, agents, campaigns, and perception."
+---
+
+The plan decides how many digital humans, campaigns, seats, and simultaneous conversations the workspace can run, how long one call can last, and whether screen perception is included. Prices and limits below are the plan catalog shown on [anthrixai.com/pricing](https://anthrixai.com/pricing).
+
+An Owner reviews the workspace on **Billing**. Admins and Members do not see Billing.
+
+## Plans
+
+| | Explore | Launch | Growth | Scale |
+| --- | --- | --- | --- | --- |
+| Price | $0 trial | $99 / month | $249 / month | $699 / month |
+| Connected minutes | 50, once | 400 / month | 1,500 / month | 5,000 / month |
+| Additional connected time | Not available | $0.50 / min | $0.40 / min | $0.30 / min |
+| Simultaneous live sessions | 1 | 2 | 5 | 10 |
+| Team seats | 1 | 3 | 10 | 25 |
+| AI digital humans | 1 | 5 | 25 | 50 |
+| Campaigns | 1, including archived | 10 | 50 | 100 |
+| Each call | Up to 10 minutes | Up to 15 minutes | Up to 25 minutes | Up to 30 minutes |
+| Camera perception | Included | Included | Included | Included |
+| Screen perception | Included | Not included | Included | Included |
+
+Amounts are USD, billed monthly on the paid plans. Explore is a free trial. It ends in 30 days or when 50 connected minutes are used, whichever comes first. No card is required. Unused trial minutes do not carry over when you pay for a plan.
+
+Camera perception and screen perception being included means the plan allows you to turn them on. A new agent still starts with both off. Launch shows “Upgrade to Growth to unlock Screen perception” on **See a shared screen**.
+
+In-call chat, HTTP tools, knowledge, Data Capture, and behaviour controls are part of these plans. A feature that the agent configuration does not show is not turned on by the plan name alone.
+
+## What counts
+
+**Connected minutes** are talk time after the participant joins. The Sessions duration metric uses the same idea: “Measured from participant join”. Time spent before join is not that duration.
+
+**Each call** is the maximum session duration. On the agent, **Maximum session duration** cannot be set above the plan maximum. The test bench, an invitation, and an embed all use the agent value, and the plan still caps the call.
+
+**Simultaneous live sessions** is how many conversations can be in progress at once. Billing shows this as **Effective concurrency**. When every slot is in use, a website launch returns `CAPACITY_FULL` and does not enter a campaign queue. A campaign can queue people when **Queue participants when all session slots are busy** is on.
+
+**Campaigns** counts the workspace total. On Explore, an archived campaign still counts toward the one campaign.
+
+## Billing
+
+Owners open **Billing** to see included minutes, usage, and effective concurrency.
+
+From an Explore workspace, **Upgrade to a paid plan** asks for a plan and an optional note, then **Request upgrade**. The trial keeps running until you pay. When a plan is ready to pay, the button is **Pay {price} and upgrade** or **Pay and upgrade**. Checkout opens in a new tab. The notice says the trial keeps running until the payment is recorded, and that paying starts the paid plan with its full monthly minutes.
+
+If included minutes are exhausted and the wallet cannot hold another session, a website launch fails with `WALLET_INSUFFICIENT`. An inactive subscription is not replaced by a wallet balance.
+
+## Related
+
+- [What is Anthrix?](/getting-started/what-is-anthrix)
+- [Workspace members and permissions](/workspace/members)
+- [Configure camera and screen perception](/agents/camera-and-screen)
+- [Create and manage campaigns](/launch/campaigns)
